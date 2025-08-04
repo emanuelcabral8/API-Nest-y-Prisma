@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: gpu_postgres
+    restart: always
+    ports:
+      - 5000:5432
+    environment:
+      POSTGRES_USER: gpu_user
+      POSTGRES_PASSWORD: 5090
+      POSTGRES_DB: gpudb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer:latest
+    container_name: gpu_adminer
+    restart: always
+    ports:
+      - 8080:8080
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
